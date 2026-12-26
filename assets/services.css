@@ -1,0 +1,145 @@
+.sv-page {
+  padding-block: clamp(38px, 4.5vw, 68px) clamp(52px, 6vw, 90px);
+}
+.sv-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 4%;
+  align-items: end;
+  margin-bottom: 31px;
+}
+.sv-heading h1 {
+  grid-column: 1 / -1;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: clamp(34px, 3.5vw, 50px);
+  font-weight: 820;
+  line-height: 1.32;
+  letter-spacing: .02em;
+}
+.sv-heading .text-link { min-height: 30px }
+.sv-route {
+  --art: clamp(110px, 13.5vw, 184px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 38px 6% 44px;
+  list-style: none;
+  border: 1px solid #d9eaff;
+  border-radius: 28px;
+  background: linear-gradient(115deg, #e0efff7a, #f4faff4f 57%, #f7fcff17),
+    url("clouds.webp") center / 100% 100% no-repeat, #e8f4ff;
+}
+.sv-route li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.sv-route img {
+  width: var(--art);
+  height: var(--art);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 12px #437acc20);
+}
+.sv-route li:last-child img { padding: calc(var(--art) * .05) }
+.sv-route b { margin-top: 15px; font-size: clamp(19px, 1.65vw, 24px) }
+.sv-route span {
+  color: #395679;
+  margin-top: 6px;
+  line-height: 1.65;
+  font-size: 15px;
+  text-shadow: 0 1px 3px #fff;
+}
+.sv-connector {
+  position: absolute;
+  left: calc(50% + var(--art) * .46);
+  top: calc(var(--art) * .26);
+  width: calc(100% - var(--art) * .92);
+  height: calc(var(--art) * .48);
+}
+.sv-route li:nth-child(2) .sv-connector { transform: scaleY(-1) }
+.sv-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.sv-note .icon { margin-top: .32em }
+.sv-use {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 5%;
+  align-items: center;
+  margin: clamp(38px, 5vw, 72px) 0;
+}
+.sv-lead h2 { font-size: clamp(22px, 2.1vw, 31px); margin: 10px 0 16px }
+.sv-lead img { width: clamp(96px, 9vw, 124px) }
+.sv-scenarios > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  column-gap: 3%;
+  padding-block: 23px;
+  border-top: 1px solid var(--line);
+}
+.sv-scenarios > div:last-child { border-bottom: 1px solid var(--line) }
+.sv-scenarios dt { font-size: 18px; font-weight: 680; line-height: 1.6 }
+.sv-scenarios dd { color: var(--text); font-size: 15px; line-height: 1.9 }
+.sv-help, .sv-actions { display: flex; align-items: center }
+.sv-help {
+  background: #f1f7ff;
+  border-radius: 22px;
+  padding: 30px 3.5%;
+  gap: 8%;
+  justify-content: space-between;
+}
+.sv-help h2 { font-size: 22px; margin-bottom: 8px }
+.sv-help p { font-size: 15px }
+.sv-actions { gap: 24px; flex-shrink: 0 }
+@media (max-width: 940px) {
+  .sv-heading p { font-size: 15px }
+  .sv-route { padding: 30px 4% }
+  .sv-use { grid-template-columns: 1fr; gap: 18px }
+  .sv-lead { display: flex; align-items: center; gap: 13px }
+  .sv-lead img { width: 72px }
+  .sv-lead h2 { margin: 0 }
+  .sv-lead .text-link { margin-left: auto }
+  .sv-help { align-items: flex-start; flex-direction: column; gap: 18px; padding: 25px }
+}
+@media (max-width: 740px) {
+  .sv-heading { grid-template-columns: auto 1fr; align-items: center; margin-bottom: 22px }
+  .sv-heading h1 { grid-column: 1; margin: 0; font-size: clamp(27px, 7.4vw, 34px) }
+  .sv-heading p { grid-column: 1 / -1; margin-top: 12px; font-size: 14px }
+  .sv-heading .text-link { grid-area: 1 / 2; justify-self: end }
+  .sv-page .text-link { font-size: 14px; gap: 5px; min-height: 40px }
+  .sv-route {
+    --art: min(18vw, 104px);
+    padding: 21px 1% 23px;
+    border-radius: 19px;
+  }
+  .sv-route b { font-size: clamp(14px, 3.9vw, 19px); margin-top: 9px }
+  .sv-route span { font-size: 12px; line-height: 1.55; text-wrap: balance; padding: 0 4px }
+  .sv-connector path:first-child { stroke-width: 8; stroke-dasharray: 18 26 }
+  .sv-connector path:last-child { transform-origin: 50% 32%; transform: scale(2.3, 1.5) }
+  .sv-note { font-size: 12px; line-height: 1.7; gap: 6px; margin-top: 12px }
+  .sv-note .icon { margin-top: .27em }
+  .sv-use { gap: 12px }
+  .sv-lead { gap: 6px }
+  .sv-lead img { width: clamp(42px, 12vw, 56px) }
+  .sv-lead h2 { font-size: clamp(17px, 4.65vw, 21px); letter-spacing: 0 }
+  .sv-scenarios > div { grid-template-columns: 1fr; gap: 6px; padding-block: 17px }
+  .sv-scenarios dt { font-size: 16px }
+  .sv-scenarios dd, .sv-help p { font-size: 14px; line-height: 1.8 }
+  .sv-help { padding: 21px 18px; border-radius: 18px }
+  .sv-help h2 { font-size: 18px }
+  .sv-actions { gap: 16px; flex-wrap: wrap }
+  .sv-actions .btn { min-height: 44px; font-size: 14px; padding-inline: 14px; gap: 6px }
+}
+@media (max-width: 360px) {
+  .sv-heading h1 { font-size: 24px }
+  .sv-lead img { display: none }
+  .sv-route span { font-size: 11px }
+}

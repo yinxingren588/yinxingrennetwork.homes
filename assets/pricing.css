@@ -1,0 +1,99 @@
+/* Subscriptions */
+.pricing { padding: 46px 0 80px; text-align: center; background: linear-gradient(#f4f9ff, #f8fbff 65%, #f5f9ff) }
+.switch { display: inline-flex; background: #e6efff; margin-top: 32px; border-radius: 15px; padding: 5px; gap: 4px }
+.switch button { padding: 0 22px; min-height: 44px; border-radius: 11px; display: inline-flex; align-items: center; gap: 9px; justify-content: center; font-weight: 600; color: #425d81; transition: .2s }
+.switch [aria-pressed="true"] { background: white; color: var(--blue); box-shadow: 0 3px 8px #2059aa18 }
+.plans-view > p { margin: 14px 0 31px; font-size: 15px }
+.plans { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; text-align: left }
+.plan {
+  display: flex; flex-direction: column; padding: clamp(22px,2.1vw,32px); border-radius: 24px;
+  border: 1px solid #dfe9f8; background: white; box-shadow: 0 6px 20px #36578408; transition: .25s;
+}
+.plan-star { border-color: #78a6ff; background: linear-gradient(155deg, #e5f2ff, #fff 44%); box-shadow: inset 0 0 0 1px #78a6ff, 0 10px 35px #1b62cb10 }
+.plan-title { display: flex; align-items: center; gap: 11px }
+.plan-title h2 { font-size: 22px; font-weight: 730; line-height: 1.5 }
+.plan-title i { width: 39px; height: 39px; background: #eaf2ff; color: #347af8; display: grid; place-items: center; border-radius: 12px; font-size: 19px }
+.plan-title i .icon { fill: rgba(109, 169, 255, .15) }
+.plan-star .plan-title i, .plan-gold .plan-title i { background: #fff3d5; color: #ed971b }
+.plan-star i .icon, .plan-gold i .icon { fill: #ffcb44 }
+.plan-silver .plan-title i { background: #ecf1f9; color: #7087ad }
+.plan-king .plan-title i, .plan-elite .plan-title i { color: #6856da; background: #f2edff }
+.plan-platinum .plan-title i, .plan-standard .plan-title i { color: #199eaa; background: #e4f9fa }
+.plan-title span { margin-left: auto; border-radius: 999px; padding: 4px 10px; font-size: 12px; color: white; background: var(--blue); font-weight: 600 }
+.plan-king .plan-title span { color: #6050bd; background: #f3f0ff }
+.plan-intro { margin-top: 14px; font-size: 15px; line-height: 1.8; text-wrap: balance }
+.plan-price { display: flex; align-items: baseline; gap: 6px; margin: 13px 0 22px }
+.plan-price b { font-size: 45px; font-weight: 760; line-height: 1.2; letter-spacing: -.035em; color: #152e5e }
+.plan-price small { font-size: 25px; margin-right: 3px }
+.plan-price span { color: var(--text); font-size: 15px }
+.plan-price em { margin-left: auto; align-self: center; font-style: normal; color: #235fca; font-size: 13px }
+.plan-star b { color: var(--blue) }
+.plan-usage { display: flex; justify-content: space-evenly; background: #f5f8fd; padding: 14px 0; border-radius: 13px; text-align: center }
+.plan-usage > div { width: 33.33% }
+.plan-usage > div + div { border-left: 1px solid #dfe8f5 }
+.plan-usage dt { font-size: 13px; color: #637493 }
+.plan-usage dd { margin-top: 4px; font-weight: 650; line-height: 1.5 }
+.plan ul { margin: 22px 0 18px; display: grid; gap: 10px; font-size: 14px; color: #384e72; line-height: 1.6 }
+.plan li, .terms, .pricing-note { display: flex; align-items: flex-start; gap: 9px }
+.plan li .icon { width: 16px; height: 16px; margin-top: 3px; color: var(--blue) }
+.terms { order: 1; margin-top: auto; color: #536989; font-size: 14px; line-height: 1.55; align-items: center; padding-top: 16px; border-top: 1px solid var(--line) }
+.plan-more { display: none }
+.plan-button { order: 2; margin-top: 21px; background: #edf4ff; color: #225fdd }
+.plan-star .plan-button { color: white; background: var(--blue) }
+.pricing-note { margin-top: 25px; font-size: 14px; color: #60738e; justify-content: center }
+.pricing-note .icon { margin-top: 5px }
+.plan-help { display: flex; justify-content: center; gap: 16px 36px; flex-wrap: wrap; margin-top: 20px }
+.plan-help .text-link { font-size: 14px; gap: 6px }
+.plans-view { scroll-margin-top: 86px }
+
+@media (hover: hover) {
+  .plan:hover { transform: translateY(-4px); box-shadow: 0 12px 32px #1754b519; border-color: #99bbff }
+  .plan-button:hover { background: #245be2; color: white }
+}
+@media (min-width: 941px) and (max-width: 1160px) {
+  .plan-intro { min-height: 3.6em }
+}
+@media (max-width: 1250px) {
+  .plans { gap: 18px }
+}
+@media (max-width: 1080px) {
+  .plan-title { gap: 8px }
+  .plan-title h2 { font-size: 20px }
+  .plan-title span { font-size: 11px; padding: 4px 8px }
+  .plan { padding: 22px 18px }
+  .plan-usage dd { font-size: 15px }
+}
+@media (max-width: 940px) {
+  .plans { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .plan { padding: 24px }
+}
+@media (max-width: 740px) {
+  .switch { margin-top: 24px; padding: 4px; border-radius: 13px }
+  .switch button { padding: 0 16px; gap: 7px; font-size: 14px; min-height: 42px; border-radius: 10px }
+  .plans-view > p { font-size: 14px; margin: 14px auto 24px; max-width: 21em; text-wrap: balance }
+  .plans { grid-template-columns: 1fr; gap: 16px }
+  .plan { padding: 23px; border-radius: 20px }
+  .plan-intro { min-height: 0; font-size: 14px; margin-top: 9px }
+  .plan-price { margin: 11px 0 16px }
+  .plan-price b { font-size: 40px }
+  .terms { order: 0; border: 0; padding: 0; gap: 6px; font-size: 13px; margin-top: 5px }
+  .plan-more { margin-left: auto; display: flex; align-items: center; gap: 2px; color: #215fdb; padding: 0 0 0 5px; min-height: 42px; white-space: nowrap; font-weight: 600 }
+  .plan-more[aria-expanded=true] .icon { transform: rotate(180deg) }
+  .plan ul { margin: 0 0 12px; gap: 8px; border-top: 1px solid var(--line); padding-top: 13px }
+  .terms:has([aria-expanded=false]) + ul { display: none }
+  .plan-button { margin-top: 5px }
+  .pricing-note { text-align: left; font-size: 13px }
+}
+@media (max-width: 365px) {
+  .plan { padding: 18px }
+  .plan-title h2 { font-size: 18px }
+  .plan-title span { padding: 4px 6px }
+  .plan-price em { font-size: 12px }
+  .plan-usage dd { font-size: 14px }
+  .switch button { padding-inline: 11px }
+}
+.pricing h1 { font-size: clamp(29px,3.15vw,46px); font-weight: 800; line-height: 1.4 }
+@media (max-width: 740px) {
+  .pricing { padding: 34px 0 50px }
+  .pricing h1 { font-size: clamp(26px, 6.6vw,32px) }
+}

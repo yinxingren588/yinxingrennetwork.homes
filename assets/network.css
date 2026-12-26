@@ -1,0 +1,81 @@
+/* Regional map */
+.atlas {
+  position: relative; isolation: isolate; color: #fff;
+  background: radial-gradient(ellipse at 72% 25%, #2156a8 0%, transparent 59%), linear-gradient(110deg,#102451,#12346e);
+}
+.atlas::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .3;
+  background: linear-gradient(#c0dfff27 1px, transparent 1px), linear-gradient(90deg,#c0dfff27 1px,transparent 1px);
+  background-size: 50px 50px; mask-image: linear-gradient(90deg, transparent 8%,black 55%,transparent 100%);
+}
+.atlas-layout { display: grid; grid-template-columns: 29% 65%; gap: 6%; align-items: center; padding-block: clamp(48px,5vw,76px) }
+.atlas-selector h1 { display: flex; gap: 14px; align-items: center; font-size: clamp(36px, 3.3vw, 50px); line-height: 1.2; font-weight: 800 }
+.atlas-selector h1 img { width: 1.25em; transform: rotate(-8deg) }
+.atlas-selector p { color: #caddff; font-size: clamp(14px,1.1vw,16px); margin: 15px 0 28px }
+.region-buttons { display: grid; gap: 3px }
+.region-buttons button { display: flex; align-items: center; padding: 16px 19px; gap: 19px; line-height: 1.65; font-size: 17px; font-weight: 650; border-radius: 13px; transition: background .2s }
+.region-buttons small { font-weight: 400; color: #b4d1ff; margin-left: auto; font-size: 14px }
+.region-buttons .icon { width: 19px; color: #99c2fd }
+.region-buttons button:hover { background: #ffffff0f }
+.region-buttons button:focus-visible { outline-color: #ffd760 }
+.region-buttons button[aria-pressed=true] { background: white; color: #1559dd; box-shadow: 0 7px 20px #07193a38 }
+.region-buttons [aria-pressed=true] :is(small,.icon) { color: #2564de }
+.map-panel { min-width: 0 }
+.world { position: relative; margin: 9px 0 27px; filter: drop-shadow(0 4px 15px #3ca3ff30) }
+.world svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.world img { opacity: .66 }
+.world [data-pins] { color: #60d5ff; transition: color .3s; filter: drop-shadow(0 0 10px #0099ff) }
+.world [data-pins].selected { color: #ffac25; filter: drop-shadow(0 0 11px #ffab1c) }
+.world [data-pins].selected circle:first-child { r: 34px; opacity: .42 }
+.world [data-pins].selected circle + circle { r: 14px }
+.map-key { display: flex; gap: 26px; justify-content: center; color: #d4e4ff; font-size: 13px }
+.map-key span { display: flex; align-items: center; gap: 8px }
+.map-key span::before { content: ""; width: 9px; height: 9px; background: #60d5ff; border-radius: 50%; box-shadow: 0 0 0 4px #60d5ff22 }
+.map-key span:first-child::before { background: #ffb530; box-shadow: 0 0 0 4px #ffb53030 }
+.regions { border-top: 1px solid #b5d3ff46; margin-top: 26px; padding-top: 22px; min-height: 142px }
+.regions h2 { font-size: 21px; line-height: 1.8; font-weight: 690; text-wrap: balance }
+.regions h2 span { color: #ffd36e; padding-right: 15px; margin-right: 15px; border-right: 1px solid #ffffff45 }
+.regions p { font-size: 15px; color: #c7ddff; margin-top: 8px; text-wrap: pretty }
+.network-guide { padding-block: 68px 84px; display: grid; grid-template-columns: 29% 1fr 1fr; gap: 6% }
+.network-guide h2 { font-size: 28px }
+.network-guide h3 { font-size: 20px }
+.network-guide p { margin-top: 10px; font-size: 15px }
+.network-guide .text-link { margin-top: 16px; font-size: 15px }
+@media (max-width:1080px) {
+  .atlas-layout { grid-template-columns: 31% 64%; gap: 5% }
+  .region-buttons button { font-size: 16px; padding-block: 12px }
+  .atlas-selector h1 { font-size: 33px }
+  .regions h2 { font-size: 18px }
+  .network-guide { gap: 4% }
+}
+@media (max-width:880px) {
+  .atlas-layout { display: block; max-width: 670px; padding: 40px 0 }
+  .atlas-selector { text-align: center }
+  .atlas-selector h1 { justify-content: center }
+  .atlas-selector p { margin: 10px 0 21px }
+  .region-buttons { grid-template-columns: repeat(3,1fr); gap: 7px }
+  .region-buttons button { justify-content: center; gap: 7px; padding: 10px 4px; font-size: 15px; border-radius: 10px; background: #ffffff0d }
+  .region-buttons small { margin: 0; font-size: 12px }
+  .region-buttons .icon { display: none }
+  .world { margin: 33px 0 20px }
+  .regions { min-height: 118px }
+  .network-guide { grid-template-columns: repeat(2,1fr); gap: 26px; padding: 42px 0 52px }
+  .network-guide > div:first-child { grid-column: 1/-1 }
+  .network-guide h2 { font-size: 24px }
+}
+@media (max-width:600px) {
+  .atlas-layout { padding: 33px 0 26px }
+  .atlas-selector h1 { font-size: 30px }
+  .atlas-selector p { font-size: 14px }
+  .region-buttons small { display: none }
+  .world { margin-inline: 2% }
+  .world [data-pins] circle + circle { r: 14px }
+  .world [data-pins].selected circle + circle { r: 19px }
+  .map-key { font-size: 12px }
+  .regions { margin-top: 20px; padding-top: 18px; min-height: 152px }
+  .regions h2 { font-size: 16px }
+  .regions h2 span { display: block; border: 0; font-size: 13px }
+  .network-guide { display: block; padding-top: 32px }
+  .network-guide h3 { font-size: 18px; margin-top: 23px }
+  .regions p, .network-guide p { font-size: 14px; margin-top: 6px }
+}

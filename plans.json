@@ -1,0 +1,137 @@
+[
+  {
+    "id": "star",
+    "name": "星耀风暴",
+    "category": "annual",
+    "price": 109,
+    "quota": 80,
+    "devices": 0,
+    "periods": ["年付"],
+    "description": "适合日常浏览、查阅学习资料和偶尔追剧。",
+    "features": [
+      "自购买日起每 30 天刷新流量",
+      "全节点按 1 倍流量计费",
+      "IPLC 专线，单节点峰值 2.5 Gbps"
+    ]
+  },
+  {
+    "id": "silver",
+    "name": "白银纪元",
+    "category": "monthly",
+    "price": 24,
+    "quota": 144,
+    "devices": 0,
+    "periods": ["月付", "季付", "半年付", "年付"],
+    "description": "适合在线上课、视频会议和 AI 辅助写作。",
+    "features": [
+      "多条专线可根据网络状况动态调度",
+      "全节点按 1 倍流量计费",
+      "支持 ChatGPT 等 AI 开发工具"
+    ]
+  },
+  {
+    "id": "gold",
+    "name": "黄金序列",
+    "category": "monthly",
+    "price": 48,
+    "quota": 360,
+    "devices": 0,
+    "periods": ["月付", "季付", "半年付", "年付"],
+    "description": "适合常看高清影视、经常远程办公的用户。",
+    "features": [
+      "BGP 智能调度三网线路",
+      "专线出口，减少晚高峰拥堵影响",
+      "支持 4K 和 8K 视频播放"
+    ]
+  },
+  {
+    "id": "platinum",
+    "name": "铂金至臻",
+    "category": "monthly",
+    "price": 105,
+    "quota": 750,
+    "devices": 0,
+    "periods": ["月付", "季付", "半年付", "年付"],
+    "description": "适合频繁传输大文件、长时间看高清视频。",
+    "features": [
+      "BGP 多线调度，配备专线出口",
+      "全节点按 1 倍流量计费",
+      "支持多平台超高清视频播放"
+    ]
+  },
+  {
+    "id": "diamond",
+    "name": "钻石穹顶",
+    "category": "monthly",
+    "price": 185,
+    "quota": 1600,
+    "devices": 0,
+    "periods": ["月付", "季付", "半年付", "年付"],
+    "description": "适合电商和视频团队共享、批量下载素材。",
+    "features": [
+      "企业级 BGP 智能路由与专线出口",
+      "节点流量按实际用量扣除",
+      "支持多台设备同时播放高清视频"
+    ]
+  },
+  {
+    "id": "king",
+    "name": "王者定制版",
+    "category": "business",
+    "price": 680,
+    "quota": 500,
+    "devices": 0,
+    "periods": ["月付"],
+    "description": "适合需要同时处理多项跨境业务的企业。",
+    "features": [
+      "企业独享带宽，减少其他用户干扰",
+      "传输全程不设套餐速率上限",
+      "支持多项业务同时接入"
+    ]
+  },
+  {
+    "id": "small",
+    "name": "一次性小流量",
+    "category": "once",
+    "price": 229,
+    "quota": 160,
+    "devices": 1,
+    "periods": ["一次性"],
+    "description": "适合短期出差，或留作个人备用流量。",
+    "features": [
+      "可使用买断套餐专属节点",
+      "流量按实际用量逐次扣除",
+      "剩余流量不限使用期限"
+    ]
+  },
+  {
+    "id": "standard",
+    "name": "一次性标准流量包",
+    "category": "once",
+    "price": 549,
+    "quota": 420,
+    "devices": 2,
+    "periods": ["一次性"],
+    "description": "出差时用电脑开会，也能用手机追剧。",
+    "features": [
+      "提供进阶带宽，兼顾会议和观影",
+      "流量按实际用量逐次扣除",
+      "剩余流量不限使用期限"
+    ]
+  },
+  {
+    "id": "elite",
+    "name": "一次性精英流量包",
+    "category": "once",
+    "price": 1199,
+    "quota": 1000,
+    "devices": 3,
+    "periods": ["一次性"],
+    "description": "适合按项目集中传输大批素材的工作室。",
+    "features": [
+      "享有买断套餐中最高的带宽优先级",
+      "流量按实际用量逐次扣除",
+      "剩余流量不限使用期限"
+    ]
+  }
+]

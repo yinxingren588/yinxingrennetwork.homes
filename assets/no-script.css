@@ -1,0 +1,17 @@
+/* Without scripts all plans and regions stay available as normal text. */
+.menu-button, .switch, .plan-more, .region-buttons, .map-key,
+.search-form, .topics, .to-top, .promo-copy .icon { display: none }
+.promo-copy { user-select: all; cursor: text }
+.plans-view[hidden], .regions [hidden] { display: block }
+.plans-view h2:not(.plan-title h2) { margin-top: 38px; font-size: 24px }
+.plan .terms + ul { display: grid }
+.help-layout { display: block }
+.help-contact { margin-top: 34px }
+.regions > div + div { margin-top: 18px }
+.world [data-pins].selected { color: #60d5ff; filter: none }
+@media (max-width:940px) {
+  .site-header { height: auto; position: static }
+  .header-inner { flex-wrap: wrap; padding: 10px 0 }
+  .main-nav { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; order: 2; margin-top: 8px }
+  .main-nav a { padding: 0; text-align: center; line-height: 2.5 }
+}

@@ -1,0 +1,176 @@
+/* Sky and flight path */
+.hero { position: relative; isolation: isolate; overflow: clip; margin-bottom: -40px; padding-bottom: 40px }
+.sky {
+  position: absolute; inset: 0 0 45px; z-index: -2;
+  background: linear-gradient(95deg, rgb(246 251 255 / 40%), transparent 60%), url("clouds.webp") center/100% 100% no-repeat;
+}
+.sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 86%, white) }
+.scene { position: relative; display: flex; align-items: center; min-height: clamp(555px, 43.5vw, 630px) }
+.intro { padding: 54px 0 50px 1.3%; position: relative; z-index: 1 }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 9px; color: #2167e5;
+  padding: 7px 15px; background: rgba(255,255,255,.7); border: 1px solid #c7e0ff; border-radius: 100px;
+  letter-spacing: .4px; font-weight: 600; line-height: 1.35; font-size: 14px;
+}
+.eyebrow .icon { width: 18px; height: 18px; stroke-width: 2 }
+.eyebrow span { background: currentColor; width: 3px; height: 3px; border-radius: 50% }
+#hero-heading { font-size: inherit; line-height: 1 }
+.slogan {
+  display: block; font-size: clamp(66px, 5.6vw, 84px); margin: 19px 0 21px; line-height: 1.16;
+  letter-spacing: .015em; font-weight: 900; color: #10234a;
+}
+.slogan strong {
+  display: inline-block; position: relative; font-weight: inherit; color: var(--blue);
+  background-image: linear-gradient(110deg,#2484ff 0%,#265af5 90%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.slogan svg { position: absolute; height: .64em; width: .64em; left: calc(100% + .06em); top: .015em }
+.intro p { font-size: clamp(17px, 1.34vw, 20px); color: #415574; line-height: 1.84; font-weight: 450; letter-spacing: .018em }
+.hero-actions { display: flex; gap: 18px; margin-top: 29px }
+.hero-actions .btn { border-radius: 14px; min-width: 158px; min-height: 54px; font-size: 17px; letter-spacing: .4px }
+.hero-actions .start { min-width: 170px }
+.start .icon-plane { font-size: 19px; transition: transform .25s }
+.hero-actions .icon-down { width: 19px }
+.promo-hint { margin-top: 18px; gap: 8px; font-size: 14px; display: flex; align-items: center; color: #546580; font-weight: 500 }
+.icon-gift { color: #ee9621; stroke-width: 2; font-size: 17px }
+.sky-art { position: absolute; width: 53.5%; right: 0; top: 49%; transform: translateY(-50%); pointer-events: none }
+.trail { position: absolute; width: 130%; left: -15%; top: -5%; overflow: visible; z-index: -1 }
+.traveler { width: 100%; animation: drift 7.5s ease-in-out infinite }
+@keyframes drift { 0%,100% { transform: translateY(1px) rotate(-.4deg) } 50% { transform: translateY(-8px) rotate(.6deg) } }
+
+/* Network highlights */
+.metrics {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 30px 0;
+  background: linear-gradient(130deg, #fffe, white 48%, #fffffff5); border: 1px solid #e2edfc;
+  border-radius: 23px; box-shadow: 0 12px 30px #2659a510, 0 2px 7px #22498305;
+}
+.metrics > div {
+  position: relative; display: grid; align-content: center; justify-content: center;
+  grid-template-columns: auto auto; column-gap: clamp(12px, 1.35vw, 21px); row-gap: 4px;
+}
+.metrics > div + div::before { position: absolute; content: ""; width: 1px; height: 72%; left: 0; top: 14%; background: #e0e9f7 }
+.metrics dd { display: contents }
+.metrics img { align-self: center; grid-area: 1 / 1 / 3 / 2; width: clamp(55px, 4.8vw, 72px) }
+.metrics dt { color: var(--text); font-size: 15px; grid-area: 2 / 2; white-space: nowrap }
+.metrics dd span { font-size: clamp(27px, 2.25vw, 34px); line-height: 1.2; font-weight: 750; grid-area: 1 / 2; letter-spacing: -.02em; align-self: end }
+.metrics dd small { font-size: 58%; font-weight: 650; letter-spacing: 0 }
+
+.section { padding-block: 94px }
+.services { text-align: center }
+.services { padding-top: 78px }
+.advantages { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5.5% }
+.advantages img { margin: 0 auto 20px; width: 143px; transition: transform .3s }
+.advantages p { margin: 11px auto 0; max-width: 22em; font-size: 15px }
+.advantages h3 { font-size: 23px }
+
+@media (hover: hover) {
+  .start:hover .icon { transform: translate(2px,-2px) }
+  .advantages article:hover img { transform: translateY(-4px) rotate(-3deg) }
+}
+@media (min-width: 1150px) {
+  .sky-art { top: 47% }
+}
+@media (min-width: 1081px) and (max-height: 820px) {
+  .scene { min-height: clamp(503px,calc(100svh - 212px),592px) }
+  .intro { padding-block: 36px }
+  .slogan { font-size: clamp(63px, 5.5vw, 73px); margin: 15px 0 18px }
+  .sky-art { width: min(53.5%, max(72vh, 492px)); top: 47.5% }
+  .metrics { padding-block: 25px }
+  .intro p { font-size: 18px }
+}
+@media (min-width: 741px) and (max-width: 1250px) {
+  .trail { width: 119%; left: -9.5% }
+}
+@media (max-width: 1250px) {
+  .intro { padding-left: 0 }
+  .advantages { gap: 4.5% }
+}
+@media (max-width: 1080px) {
+  .hero-actions .btn { min-width: 143px; min-height: 50px; font-size: 16px }
+  .intro p { font-size: 16px }
+  .metrics { padding: 25px 0 }
+  .metrics dt { font-size: 14px }
+}
+@media (max-width: 940px) {
+  .scene { min-height: 480px }
+  .intro { padding-block: 45px 40px }
+  .intro p { font-size: clamp(14px,1.77vw,16px); line-height: 1.8; letter-spacing: 0 }
+  .slogan { font-size: 6.95vw; margin: 15px 0 }
+  .eyebrow { font-size: 12px; gap: 7px }
+  .hero-actions { margin-top: 22px; gap: 12px }
+  .hero-actions .btn { min-height: 46px; min-width: 128px; border-radius: 11px; padding: 0 18px; font-size: 15px; gap: 8px }
+  .promo-hint { margin-top: 16px; font-size: 13px }
+  .sky-art { width: 52%; top: 50% }
+  .metrics { padding: 23px 0; border-radius: 18px }
+  .metrics img { width: 46px }
+  .metrics dd span { font-size: 23px }
+  .metrics dt { font-size: 13px }
+  .metrics > div { column-gap: 9px }
+  .section { padding-block: 70px }
+  .advantages { gap: 3.5%; margin-top: 31px }
+  .advantages img { width: 120px; margin-bottom: 16px }
+  .advantages h3 { font-size: 19px }
+  .advantages p { font-size: 14px }
+}
+@media (max-width: 740px) {
+  .scene { flex-direction: column; min-height: auto; justify-content: flex-start }
+  .intro { text-align: center; padding: 32px 0 0 }
+  .eyebrow { font-size: 12px; line-height: 16px; padding: 6px 12px; gap: 6px; background: #ffffffbc }
+  .eyebrow .icon { width: 15px; height: 15px }
+  .slogan { font-size: min(8.85vw, 49px); letter-spacing: -.025em; white-space: nowrap; line-height: 1.38; margin: 13px 0 11px; padding-right: .7em }
+  .slogan br { display: none }
+  .slogan svg { width: .6em; top: .045em }
+  .intro p { font-size: clamp(13px,3.88vw,17px); line-height: 1.8 }
+  .hero-actions { justify-content: center; gap: 13px; margin-top: 20px }
+  .hero-actions .btn { min-width: min(38vw,156px); min-height: 47px; font-size: 15px; border-radius: 12px }
+  .hero-actions .icon-plane { width: 18px }
+  .hero-actions .icon-down { width: 17px }
+  .promo-hint { margin-top: 13px; justify-content: center; gap: 6px; font-size: 13px }
+  .icon-gift { width: 17px; height: 17px }
+  .sky-art { position: relative; width: min(94%,390px); transform: none; margin: 24px 0 25px; top: 0; right: auto }
+  .trail { width: 113%; left: -6.5% }
+  .trail > path { stroke-width: 4 }
+  .sky {
+    bottom: 72px;
+    background: linear-gradient(180deg, #f1f8ff 0%, #e0efff 38%, transparent 68%),
+    url("clouds.webp") 82% bottom / auto 70% no-repeat, #e8f5ff;
+  }
+  .metrics { grid-template-columns: repeat(2,1fr); padding-block: 21px; row-gap: 22px; border-radius: 19px }
+  .metrics > div { grid-template-columns: 28% 54%; column-gap: 5%; row-gap: 3px }
+  .metrics > div:nth-child(3)::before { display: none }
+  .metrics img { width: 100%; max-width: 58px; justify-self: end }
+  .metrics dt { font-size: clamp(11px, 3.05vw, 14px) }
+  .metrics dd span { font-size: clamp(20px,5.6vw,26px) }
+  .section { padding-block: 58px }
+  .advantages { display: flex; flex-direction: column; gap: 28px; margin: 32px auto 0; text-align: left }
+  .advantages article { display: flex; align-items: center; gap: 4% }
+  .advantages img { width: 23%; margin: 0 }
+  .advantages h3 { font-size: 18px }
+  .advantages p { margin-top: 6px; line-height: 1.75; max-width: none }
+}
+@media (max-width: 365px) {
+  .hero-actions .btn { padding: 0 12px; min-height: 44px }
+  .metrics > div { grid-template-columns: 26% 57% }
+  .metrics dd span { font-size: 18px }
+}
+@media (forced-colors: active) {
+  .slogan strong { -webkit-text-fill-color: currentColor }
+}
+.more-services { margin-top: 34px }
+.explore { display: grid; gap: 28px; grid-template-columns: 1fr 1fr }
+.explore a { position: relative; padding: 38px 8%; border-radius: 24px; background: linear-gradient(110deg,#f3f8ff,#e4f1ff); overflow: hidden; isolation: isolate }
+.explore a + a { background: linear-gradient(110deg,#fff9ef,#ffefcd) }
+.explore h2 { font-size: 28px }
+.explore p { margin: 6px 0 24px }
+.explore img { position: absolute; z-index: -1; width: 32%; right: 7%; top: 50%; transform: translateY(-50%); filter: drop-shadow(0 6px 12px #1f62bd26); transition: .4s }
+.explore a + a img { filter: drop-shadow(0 6px 12px #bb84142b) }
+.explore a:hover img { transform: translateY(-50%) scale(1.04) }
+.home-help { text-align: center; padding: 36px 0 72px }
+@media (max-width: 810px) {
+ .explore { grid-template-columns: 1fr; gap: 16px }
+ .explore a { padding: 25px 7% }
+ .explore img { width: min(31%,146px); right: 5% }
+ .explore h2 { font-size: 22px }
+ .explore p, .explore .text-link, .home-help, .home-help .text-link { font-size: 14px }
+ .explore p { margin-bottom: 16px }
+ .home-help { padding: 29px 0 52px }
+}
